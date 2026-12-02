@@ -348,7 +348,11 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
   display: flex; flex-direction: column; gap: 0.2rem; transition: background 0.5s var(--ease);
 }
 .event-list li:hover { background: var(--bg-2); }
-.ev-name { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.55rem); color: var(--ink); }
+.event-list li a { display: flex; flex-direction: column; gap: 0.2rem; color: inherit; text-decoration: none; }
+.event-list li a:hover .ev-name { color: var(--gold-soft); }
+.ev-name { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.55rem); color: var(--ink); transition: color 0.3s var(--ease); }
+.event-list li a .ev-name::after { content: " \2197"; font-size: 0.62em; color: var(--gold); opacity: 0; transition: opacity 0.3s var(--ease); vertical-align: middle; }
+.event-list li a:hover .ev-name::after { opacity: 0.85; }
 .ev-sub { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--faint); }
 /* Temps forts (rangée de moments) */
 .moments {
