@@ -19,17 +19,29 @@
   var toggle = document.getElementById("navToggle");
   var nav = document.querySelector(".nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    document.body.appendChild(backdrop);
+
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
       toggle.classList.toggle("open", open);
+      backdrop.classList.toggle("show", open);
+      document.body.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    function closeMenu() { setMenu(false); }
+
+    toggle.addEventListener("click", function () {
+      setMenu(!nav.classList.contains("open"));
     });
+    backdrop.addEventListener("click", closeMenu);
     nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
     });
   }
 
