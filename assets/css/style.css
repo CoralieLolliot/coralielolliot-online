@@ -312,7 +312,7 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 /* ---------- À propos ---------- */
 .about { padding: clamp(3.2rem, 6.5vw, 5.5rem) 0; }
 .about-grid { display: grid; grid-template-columns: 0.66fr 1.34fr; gap: clamp(1.6rem, 3.4vw, 3rem); align-items: start; }
-.about-media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.7rem, 1.4vw, 1.2rem); align-self: start; margin-top: clamp(6rem, 12vw, 11rem); }
+.about-media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.7rem, 1.4vw, 1.2rem); align-self: start; margin-top: clamp(3rem, 7vw, 6.5rem); }
 .about-media-pair .about-media:nth-child(2) { margin-top: clamp(2.5rem, 6vw, 5rem); }
 .about-media {
   aspect-ratio: 2 / 3;
