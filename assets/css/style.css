@@ -417,8 +417,6 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 1.6vw, 1.4rem); }
 @media (max-width: 1100px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
 .g-item { position: relative; overflow: hidden; background: var(--bg-2); aspect-ratio: 2 / 3; }
-.g-item--wide { grid-column: span 2; aspect-ratio: 16 / 10; }
-.g-item--wide img { object-position: 50% 42%; }
 .g-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95); transition: transform 1.3s var(--ease); }
 .g-item:hover img { transform: scale(1.045); }
 .g-caption figcaption {
