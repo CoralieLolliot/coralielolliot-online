@@ -261,6 +261,9 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 
 /* Moins d'espace entre la bande de logos et le texte qui suit */
 .logo-band + .approach { padding-top: clamp(2.4rem, 5vw, 3.8rem); }
+/* première rangée de photos, juste sous le bandeau de logos */
+.gallery-top { padding-top: clamp(0.8rem, 1.6vw, 1.4rem); }
+.gallery-top + .approach { padding-top: clamp(2.4rem, 5vw, 3.8rem); }
 /* 2e bande (institutions), sous la bio */
 .logo-band--inst { border-top: 1px solid var(--line-2); border-bottom: 0; }
 
@@ -384,6 +387,7 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 }
 .moment figcaption strong { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--ink); }
 .moment figcaption span { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
+.nw { white-space: nowrap; }
 
 .gallery-feature figcaption {
   position: absolute; left: 0; right: 0; bottom: 0;
@@ -400,6 +404,8 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 /* Gallery feature */
 .gallery-feature { position: relative; margin: clamp(0.8rem, 1.6vw, 1.4rem) 0 0; }
 .gallery-feature img { width: 100%; height: clamp(320px, 56vh, 640px); object-fit: cover; object-position: 50% 38%; filter: saturate(0.95); }
+/* même hauteur que la première bannière ; cadrage sur la scène */
+.gallery-feature--stage img { object-position: 50% 50%; }
 .band-mid { margin: 0; }
 .band-mid img { object-position: 50% 42%; }
 
@@ -414,9 +420,19 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 
 /* ---------- Galerie ---------- */
 .gallery { padding: clamp(3.2rem, 6.5vw, 5.5rem) 0; border-top: 1px solid var(--line-2); }
-.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.8rem, 1.6vw, 1.4rem); }
-@media (max-width: 1100px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-.g-item { position: relative; overflow: hidden; background: var(--bg-2); aspect-ratio: 2 / 3; }
+/* Tuiles portrait identiques, 4 par rangée ; la dernière rangée incomplète est centrée */
+.gallery-grid { --g-gap: clamp(0.8rem, 1.6vw, 1.4rem); --g-cols: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g-gap); }
+.g-item { position: relative; overflow: hidden; background: var(--bg-2); aspect-ratio: 2 / 3; flex: 0 0 calc((100% - (var(--g-cols) - 1) * var(--g-gap)) / var(--g-cols)); }
+/* photos paysage recadrées en portrait : cadrage centré sur Coralie */
+.g-item--choc img { object-position: 71% 50%; }
+.g-item--award img { object-position: 32% 50%; }
+.g-item--togo img { object-position: 67% 50%; }
+.g-item--senat img { object-position: 42% 50%; }
+/* pupitre blanc derrière la légende : voile plus dense pour la lisibilité */
+.g-caption.g-item--togo figcaption { background: linear-gradient(transparent, rgba(15,15,13,0.82) 45%, rgba(15,15,13,0.96)); padding-top: 4.5rem; }
+@media (max-width: 1100px) { .gallery-grid { --g-cols: 2; } }
+.gallery-feature + .gallery-grid { margin-top: clamp(0.8rem, 1.6vw, 1.4rem); }
+.section-head + .moments, .gallery > .container + .moments { margin-top: 0; }
 .g-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95); transition: transform 1.3s var(--ease); }
 .g-item:hover img { transform: scale(1.045); }
 .g-caption figcaption {
@@ -498,7 +514,7 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
   .event-list { grid-template-columns: 1fr; }
   .moments { grid-template-columns: 1fr; }
   .credentials { gap: 0.5rem 1.4rem; }
-  .gallery-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .gallery-grid { --g-cols: 1; --g-gap: 1rem; }
   .g-item { aspect-ratio: 3 / 4; }
   .logo-grid { grid-template-columns: repeat(2, 1fr); }
   body.menu-open { overflow: hidden; }
