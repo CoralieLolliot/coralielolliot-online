@@ -426,6 +426,7 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 /* photos paysage recadrées en portrait : cadrage centré sur Coralie */
 .g-item--choc img { object-position: 71% 50%; }
 .g-item--award img { object-position: 32% 50%; }
+.g-item--stage img { object-position: 76% 50%; }
 .g-item--togo img { object-position: 67% 50%; }
 .g-item--senat img { object-position: 42% 50%; }
 /* pupitre blanc derrière la légende : voile plus dense pour la lisibilité */
