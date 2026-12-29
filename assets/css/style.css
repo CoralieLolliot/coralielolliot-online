@@ -411,6 +411,8 @@ body.intro-open .site-header { opacity: 0; pointer-events: none; }
 /* personnalités présentes : noms en gras */
 .moment figcaption .cap-guests, .g-caption figcaption .cap-guests { margin-top: 0.3rem; font-size: 0.78rem; letter-spacing: 0.02em; line-height: 1.4; color: var(--ink); }
 .moment figcaption .cap-guests b, .g-caption figcaption .cap-guests b { font-weight: 600; color: #fff; }
+/* les fragments insécables gardent le style de leur ligne */
+.moment figcaption .cap-guests span, .g-caption figcaption .cap-guests span { font-size: inherit; letter-spacing: inherit; line-height: inherit; color: inherit; }
 .nw { white-space: nowrap; }
 .cap-guests b, .ev-guests b { white-space: nowrap; }
 .cap-guests b.wrap { white-space: normal; }
